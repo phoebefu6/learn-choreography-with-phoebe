@@ -1,0 +1,68 @@
+from kit import *
+NM=["Reach","Open","Sway","Point","Sink","Kick","Shrug","Star"]
+HOW=["gather, then one arm up","arms crossed, then low","both arms left, then right","hands down, then point","stand wide, then sit low","knee up, then out","arms down, then palms up","fists in, then everything"]
+f1 = fig("t4a", 424, "Eight moves, two pictures each: Reach, Open, Sway, Point, Sink, Kick, Shrug and Star.", "BEA'S EIGHT MOVES: A START AND AN END FOR EACH",
+ [box(34+206*(i%4),44+170*(i//4),194,162,(TINT,CLAYT)[(i+i//4)%2],(PRI,CLAY)[(i+i//4)%2]) for i in range(8)] + [D(f"m{i+1}{e}",36+206*(i%4)+94*k,68+170*(i//4),.78,alt=k==1,ground=False) for i in range(8) for k,e in enumerate("ab")],
+ [T("L",131+206*(i%4),62+170*(i//4),f"{i+1}  {NM[i]}","middle") for i in range(8)] + [T("S",131+206*(i%4),199+170*(i//4),HOW[i],"middle") for i in range(8)],
+ "Each move takes four counts: arrive on 1 and 2, change on 3 and 4. The names are ours, not an official list.", "blue is where it starts, pink is where it ends")
+def row(y,seq,nums,c): return [box(150+170*i,y,160,112,c[0],c[1]) for i in range(4)]+[D(n,188+170*i,y+2,.68,alt=n.endswith("b"),ground=False) for i,n in enumerate(seq)],[T("S",160+170*i,y+18,s) for i,s in enumerate(nums)]
+a1,t1=row(46,["m1a","m1b","m2a","m2b"],["1","2","3","4"],(TINT,PRI)); a2,t2=row(168,["m2b","m2a","m1b","m1a"],["4","3","2","1"],(CLAYT,CLAY))
+f2 = fig("t4b", 316, "A phrase forward: Reach start, Reach end, Open start, Open end. The same four pictures in reverse order.", "FORWARD, THEN BACKWARDS (RETROGRADE)",
+ a1+a2, t1+t2+[T("L",36,98,"Forward"), T("S",36,116,"Reach, Open"), T("L",36,220,"Backwards"), T("S",36,238,"nothing new"), T("S",36,254,"to invent")],
+ "Small numbers are the pictures. Read each row from left to right.", "it ends where it began, so it closes a phrase neatly")
+f3 = fig("t4c", 462, "Three ways to place dancers in time and space. Unison: four dancers in the same shape. Mirror: two facing pairs, left and right swapped. Canon: four dancers, each one step behind the last.", "UNISON, MIRROR, CANON",
+ [box(34,44+124*r,812,116,(TINT,CLAYT,TINT)[r],(PRI,CLAY,PRI)[r]) for r in range(3)]
+ + [D("m6b",232+150*k,47,.7,ground=False,alt=k%2==1) for k in range(4)]
+ + [(D if k<2 else F)("m6b",232+150*k,171,.7,alt=k%2==1,ground=False) for k in range(4)] + [ln("M499 176 V276",CLAY,2,dash=True)]
+ + [D(n,232+150*k,295,.7,alt=k%2==1,ground=False) for k,n in enumerate(["m2b","m2a","m1b","m1a"])],
+ [T("L",50,88+124*r,s) for r,s in enumerate(["Unison","Mirror","Canon"])] + [T("S",50,106+124*r,s) for r,s in enumerate(["same move,","left becomes right","same phrase,"])] + [T("S",50,122+124*r,s) for r,s in ((0,"same moment"),(2,"one step later each"))] + [T("S",274+150*k,426,s,"middle") for k,s in enumerate(["started first","one behind","two behind","three behind"])],
+ "Read the canon from right to left and you see the phrase itself, spread out across the stage.", "three devices, no new moves")
+vr=[("m1b","As made"),("m1low","Level"),("m1small","Size"),("m1side","Direction")]
+f4 = fig("t4d", 280, "The Reach changed three ways: level, lower. Size, smaller. Direction, seen from the side.", "SAME MOVE, ONE THING CHANGED",
+ [panel(i,44,196)[2] for i in range(4)] + [D(n,78+206*i,66,.92,alt=i==0,ground=False) for i,(n,_) in enumerate(vr)],
+ [T("L",131+206*i,64,s,"middle") for i,(_,s) in enumerate(vr)] + [T("S",131+206*i,232,s,"middle") for i,s in enumerate(["the one they know","lower, wider feet","half as big","turned a quarter"])],
+ "The audience recognises it and sees it fresh. That mix is what development means.", "change one thing and people still know the move")
+acc=[[1],[1,2],[1,2,3],[1,2,3,4]]
+f5 = fig("t4e", 330, "Left: accumulation. Reach. Reach, Open. Reach, Open, Sway. Reach, Open, Sway, Point. Right: call and response. One dancer reaches, two dancers answer on the other side.", "GROWING IT, AND ANSWERING IT",
+ [box(34,44,440,242,TINT,PRI), box(486,44,360,242,CLAYT,CLAY)] + [box(52+100*i,94+46*r,94,36,(PRI if i==len(a)-1 else "#FFFFFF"),DEEP,6) for r,a in enumerate(acc) for i,_ in enumerate(a)]
+ + [D("call",496,104,.95,ground=False), D("answer",610,104,.95,alt=True,ground=False), D("answer",718,104,.95,alt=True,ground=False)],
+ [T("L",52,68,"Accumulation: add one, go back, add one"), T("L",666,68,"Call and response","middle"), T("S",553,272,"one asks: 4 counts","middle"), T("S",721,272,"the rest answer: 4 counts","middle")] + [T("W" if i==len(a)-1 else "L",99+100*i,117+46*r,NM[n-1],"middle") for r,a in enumerate(acc) for i,n in enumerate(a)],
+ "Accumulation as in Trisha Brown's 1971 solo: 1, then 1 2, then 1 2 3. Filled boxes are the new ones.", "both devices teach the audience the phrase while they watch")
+page(4, 'Phrases and <span class="accent">devices</span>',
+ "An illustrated guide to building a dance phrase: eight simple moves drawn as start and end poses, then repetition, retrograde, mirror, canon, unison, level, size, direction, contrast, accumulation and call and response.",
+ "Eight moves drawn step by step, then eleven devices that grow them: repeat, reverse, mirror, canon and more.",
+ "Eight simple moves, then eleven devices that grow them.",
+ "A move is a word. A phrase is a sentence. Nobody writes a page by using a new word every time. Tonight you get eight easy moves drawn as pairs of pictures, put two of them together to make a motif, and then grow that motif with devices that choreographers everywhere use.",
+ "Trainers and some space", "Moves, devices, growth", "a motif and three devices",
+ "Three weeks to go, and tonight the six friends come round for the first time. Bea (constructed) teaches eight moves in twenty minutes. Everybody enjoys it. Ten minutes later nobody can remember the order. The moves are fine. There are too many of them in a row with nothing to hold on to.",
+ "The moves are simple and nothing leaves the floor. Keep Sink as high as your knees like, keep Kick below the hip, and hold a wall for balance if you want one. Stop if anything hurts.",
+ "Eight moves you can draw, a motif of two, eleven devices with their names, and a phrase plan that six people can learn in an evening.",
+ part(1, "eight moves and a motif", "Words, then a sentence",
+  "Each move has a place it starts and a place it ends. If you can draw both, you can teach it.", f1,
+  card("Eight moves, four counts each", 3, ['Four counts is slow on purpose. Arrive in the first picture on 1 and 2, change to the second on 3 and 4. People who are new to dancing need that time, and from across a street slow and clear beats fast and blurred.', 'These moves belong to nobody. Arms go up, knees bend and hands point in dances all over the world. If you borrow a named step from a style, such as those in <a href="' + HIP + '04-steps-and-key-poses.html">Steps and key poses</a>, write down its name and where it came from.'], open_=True),
+  card("The motif", 2, ['A <strong>motif</strong> is a short piece of movement that you bring back. Two moves are enough. Bea chooses Reach and Open, which fill one eight exactly. Everything else in the dance will lean on that pair.', 'Choose a motif that is easy to see from far away and easy to change. If it only works at one speed, facing one way, pick another.']),
+  card("Why fewer pieces are easier to remember", 2, ['In a 2025 study people watched a 50-step ballet dance and pressed a key wherever they felt one part end and the next begin. Five people with at least ten years of ballet cut it into fewer, larger parts than forty people with no dance training, and they agreed more about where the cuts were. Five is a very small group, and nobody had to dance. It fits what teachers see: learners hold chunks, not single steps. So hand your dancers the chunks. Give each phrase a name.'], live=False)) +
+ part(2, "repeat, reverse, unison, mirror, canon", "Who does it, and when",
+  "The first devices change order, side and timing. Nobody learns a new shape.", f3,
+  card("Repeat it, then turn it round", 3, [f2.strip(), '<strong>Repetition</strong> is the strongest device and the one beginners are most embarrassed by. The second time, the audience knows it. The third time, they wait for it. <strong>Retrograde</strong> plays the phrase backwards. The shapes are the same, but the dancers need practice, because the way into each shape is new.']),
+  card("Unison, mirror, canon", 3, ['<strong>Unison:</strong> everybody, same move, same moment. <strong>Mirror:</strong> half the group swaps left and right, so the stage folds in the middle. <strong>Canon:</strong> the same phrase, each dancer starting a little later, like a round in singing. Bea has sung rounds for years and understands this one at once.', 'A canon takes extra time, because the last dancer has to finish. Session 5 works out how much.'])) +
+ part(3, "level, size, direction, accumulation, call and response", "Growing it",
+  "The next devices change the move itself, or build it up in front of the audience.", f4,
+  card("Level, size, direction", 2, ['These are the space dial from session 3, used on purpose. A rule of thumb: change one thing, and the audience still recognises the move. Change three, and you have made a new one.', '<strong>Contrast</strong> is the same idea pushed as far as it will go. After eight slow counts, one sudden one. After a crowd, one person.']),
+  card("Accumulation, call and response", 3, [f5.strip(), '<strong>Accumulation</strong> adds one gesture at a time and goes back to the start each time. The American choreographer Trisha Brown made it famous with a solo of that name in 1971. It lasts four and a half minutes and starts with a single gesture.', '<strong>Call and response</strong> is far older than the name on this page. It runs through West African music and dance, and through the gospel, jazz and hip-hop that grew from Black American communities. One person or group offers, and the others answer.']),
+  real("The song that everyone can sing by the second chorus.", "Nobody teaches the crowd at a concert. The chorus comes back, so they know it. Choreography can do the same. If a child in the front row does the Reach before the dancers do, the dance is working.")) +
+ demo("Build a motif and grow it", "Bea starts again with two moves. Use Bea's, or your own from session 1. At the end you have enough for the verse of your song map.", "",
+  [("Choose two moves.", "Big, clear, different from each other.", "Bea's motif", "A = Reach + Open   (4 + 4 = 8 counts)"),
+   ("Teach only that.", "Six people, one eight, until nobody is counting aloud.", "rehearsal note (constructed)", "20 minutes ago: 8 moves, nobody remembers the order\nnow: 2 moves, everybody has it in 6 minutes"),
+   ("Choose an answer.", "Two other moves that do the opposite.", "phrase B", "A goes up and out.  B = Sway + Point, goes side and forward."),
+   ("Put them in an order with a return.", "A comes back. That is the whole trick.", "the verse, 4 eights", "A   Reach Open\nB   Sway Point\nA   Reach Open\nC   Sink Kick"),
+   ("Use one device on one A.", "One only. Mirror is the easiest for six.", "device", "third eight: A in MIRROR, dancers 4 5 6 swap sides"),
+   ("Now yours.", "Fill the verse boxes on your song map.", "your phrase plan", "A (motif) = ____________ + ____________\nB (answer) = ___________ + ____________\nORDER, one letter per eight:  __  __  __  __\nDEVICE: ____________________  ON WHICH EIGHT? ____\nBORROWED STEPS AND WHERE FROM: ___________________")],
+  tip("One device at a time.", "A mirrored, reversed canon is clever on paper. On the street it looks like six people who forgot the dance. If you cannot say what the device is for, take it out.")),
+ [("Draw your motif.", "Two moves, four stick figures. Give the page to someone and see if they can do it."), ("Do it backwards.", "Slowly. Where do your feet get confused?"), ("Sing a round.", "Any round, with two friends. That is a canon. Notice how long the ending takes."), ("Spot three devices.", "Watch one music video and name three devices from tonight.")],
+ [("What is a motif?", ["A short movement that comes back during the dance", "The final pose", "The loudest part of the song", "A step that only experts can do"], 0, "It is short, clear and returns, often changed a little. The audience learns it as they watch."),
+  ("Dancers 4, 5 and 6 do the same phrase at the same time with left and right swapped. Which device is that?", ["Canon", "Accumulation", "Mirror", "Retrograde"], 2, "Same moment, opposite side: mirror. In a canon the start times would be different."),
+  ("Which order is accumulation?", ["4, 3, 2, 1", "1, 1, 1, 1", "1 and 2 together, then 3 and 4 together", "1, then 1 2, then 1 2 3"], 3, "Each round goes back to the start and adds one more.")],
+ [(0,"Wikipedia, Choreography","Unison, mirroring, retrograde, canon, levels"),(1,"Trisha Brown Dance Company, Accumulation","22 October 1971, four and a half minutes, one gesture at a time"),(1,"Adams and Wiley 2025, Cognitive Science Society","50 steps; 5 trained people and 40 without training"),(0,"Teaching slides on choreographic devices","Motif, accumulation and contrast as classroom words"),(0,"The eight moves and the drawings","Made for this page; the names are ours")],
+ [("Motif","Short, clear, comes back."),("Repeat","The strongest device."),("Retrograde","Backwards. Same shapes, new route."),("Unison, mirror","Same moment. Same side, or swapped."),("Canon","Each one starts later, like a round."),("Accumulation","1, then 1 2, then 1 2 3.")],
+ "You have a motif, an answer and eleven ways to grow them. Session 5 puts six dancers in the lab, so you can hear the arithmetic of a canon before you ask real people to stand in one.")

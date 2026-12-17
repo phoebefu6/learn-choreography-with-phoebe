@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six illustrated sessions on how to make a dance, for people who have never made one: what choreography is, a song as a map, four dials, eight moves and eleven devices, a phrase lab for six dancers, and the last week. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Choreography with Phoebe">
+<meta property="og:description" content="What to repeat, what to change, what to leave out. How dances are made, for people who have never made one.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-choreography-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-choreography-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Choreography with Phoebe">
+<meta name="twitter:description" content="What to repeat, what to change, what to leave out.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-choreography-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Choreography with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--clay); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Dance</div>
+    <h1>Learn <span class="accent">Choreography</span> with Phoebe</h1>
+    <p class="sub">Somebody has asked you to make a dance for a party, a school show or a wedding, and you have never made one. Six illustrated sessions on how dances are put together: where the job came from, how to read a song as a map, how one move becomes many, and how to arrange six people without losing anybody. Choreography is choosing: what to repeat, what to change, what to leave out.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="8">8</b><span>moves, drawn twice each</span></div>
+      <div class="stat"><b data-count="11">11</b><span>devices by name</span></div>
+      <div class="stat"><b data-count="60">60</b><span>seconds to fill</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div style="margin-top:28px;border:1px solid var(--hairline);border-radius:var(--radius);background:var(--indigo-50);padding:18px 18px 10px"><svg viewBox="0 0 980 216" role="img" aria-label="Seven dancers in a row: one with a notebook, then six moves from the running phrase: Reach, Open, Sway, Point, Kick and Star" style="width:100%;display:block"><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M53.0 82.0 L40.2 113.5 L50.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M53.0 82.0 L40.2 113.5 L50.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M54.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M67.0 82.0 L79.8 113.5 L70.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M67.0 82.0 L79.8 113.5 L70.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M66.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="59.0" cy="12.0" r="5.4" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 40.0 L74.0 40.0 L67.0 82.0 L53.0 82.0 Z" stroke="#18222A" stroke-width="11.4" fill="#0067B8"/><path d="M46.0 40.0 L74.0 40.0 L67.0 82.0 L53.0 82.0 Z" fill="#0067B8" stroke="#0067B8" stroke-width="8"/><circle cx="60.0" cy="26.0" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M49.5 24.0 A10.5 10.5 0 0 1 70.5 24.0 L69.0 28.0 Q65.0 20.0 60.0 21.0 Q54.0 21.0 51.0 29.0 Z" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 40.0 L28.7 51.9 L46.0 62.0" stroke="#18222A" stroke-width="10.4"/><path d="M46.0 40.0 L28.7 51.9 L46.0 62.0" stroke="#0067B8" stroke-width="7"/><circle cx="46.0" cy="62.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M74.0 40.0 L85.8 57.4 L66.0 60.0" stroke="#18222A" stroke-width="10.4"/><path d="M74.0 40.0 L85.8 57.4 L66.0 60.0" stroke="#0067B8" stroke-width="7"/><circle cx="66.0" cy="60.0" r="4" fill="#B9825A" stroke-width="1.5"/></g><rect x="65" y="54" width="30" height="21" rx="2" fill="#FFFFFF" stroke="#18222A" stroke-width="2"/></g><text x="80" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">The notebook</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(152 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M61.0 84.0 L42.1 112.3 L38.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M61.0 84.0 L42.1 112.3 L38.0 145.0" stroke="#ECC6D9" stroke-width="9"/><path d="M42.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M75.0 84.0 L91.1 113.9 L80.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M75.0 84.0 L91.1 113.9 L80.0 145.0" stroke="#ECC6D9" stroke-width="9"/><path d="M76.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="76.2" cy="11.7" r="5.4" fill="#0067B8" stroke-width="1.7"/><path d="M60.7 40.3 L88.4 44.7 L75.0 84.0 L61.0 84.0 Z" stroke="#18222A" stroke-width="11.4" fill="#B0206A"/><path d="M60.7 40.3 L88.4 44.7 L75.0 84.0 L61.0 84.0 Z" fill="#B0206A" stroke="#B0206A" stroke-width="8"/><circle cx="77.2" cy="25.7" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M66.7 23.7 A10.5 10.5 0 0 1 87.7 23.7 L86.2 27.7 Q82.2 19.7 77.2 20.7 Q71.2 20.7 68.2 28.7 Z" fill="#0067B8" stroke-width="1.7"/><path d="M60.7 40.3 L43.4 52.2 L46.0 72.0" stroke="#18222A" stroke-width="10.4"/><path d="M60.7 40.3 L43.4 52.2 L46.0 72.0" stroke="#B0206A" stroke-width="7"/><circle cx="46.0" cy="72.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M88.4 44.7 L103.9 30.6 L108.0 11.0" stroke="#18222A" stroke-width="10.4"/><path d="M88.4 44.7 L103.9 30.6 L108.0 11.0" stroke="#B0206A" stroke-width="7"/><path d="M108.0 11.0 L102.2 4.1" stroke-width="4.4"/><path d="M108.0 11.0 L102.2 4.1" stroke="#B9825A" stroke-width="2"/><path d="M108.0 11.0 L107.1 2.0" stroke-width="4.4"/><path d="M108.0 11.0 L107.1 2.0" stroke="#B9825A" stroke-width="2"/><path d="M108.0 11.0 L112.4 3.1" stroke-width="4.4"/><path d="M108.0 11.0 L112.4 3.1" stroke="#B9825A" stroke-width="2"/><path d="M108.0 11.0 L116.0 7.0" stroke-width="4.4"/><path d="M108.0 11.0 L116.0 7.0" stroke="#B9825A" stroke-width="2"/><circle cx="108.0" cy="11.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="218" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Reach</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(290 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M53.0 90.0 L28.9 113.9 L40.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M53.0 90.0 L28.9 113.9 L40.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M44.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M67.0 90.0 L91.1 113.9 L80.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M67.0 90.0 L91.1 113.9 L80.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M76.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="59.0" cy="17.0" r="5.4" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 48.0 L74.0 48.0 L67.0 90.0 L53.0 90.0 Z" stroke="#18222A" stroke-width="11.4" fill="#0067B8"/><path d="M46.0 48.0 L74.0 48.0 L67.0 90.0 L53.0 90.0 Z" fill="#0067B8" stroke="#0067B8" stroke-width="8"/><circle cx="60.0" cy="31.0" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M49.5 29.0 A10.5 10.5 0 0 1 70.5 29.0 L69.0 33.0 Q65.0 25.0 60.0 26.0 Q54.0 26.0 51.0 34.0 Z" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 48.0 L26.8 56.6 L22.0 76.0" stroke="#18222A" stroke-width="10.4"/><path d="M46.0 48.0 L26.8 56.6 L22.0 76.0" stroke="#0067B8" stroke-width="7"/><path d="M22.0 76.0 L27.5 83.1" stroke-width="4.4"/><path d="M22.0 76.0 L27.5 83.1" stroke="#B9825A" stroke-width="2"/><path d="M22.0 76.0 L22.5 85.0" stroke-width="4.4"/><path d="M22.0 76.0 L22.5 85.0" stroke="#B9825A" stroke-width="2"/><path d="M22.0 76.0 L17.3 83.7" stroke-width="4.4"/><path d="M22.0 76.0 L17.3 83.7" stroke="#B9825A" stroke-width="2"/><path d="M22.0 76.0 L13.8 79.7" stroke-width="4.4"/><path d="M22.0 76.0 L13.8 79.7" stroke="#B9825A" stroke-width="2"/><circle cx="22.0" cy="76.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M74.0 48.0 L93.2 56.6 L98.0 76.0" stroke="#18222A" stroke-width="10.4"/><path d="M74.0 48.0 L93.2 56.6 L98.0 76.0" stroke="#0067B8" stroke-width="7"/><path d="M98.0 76.0 L106.2 79.7" stroke-width="4.4"/><path d="M98.0 76.0 L106.2 79.7" stroke="#B9825A" stroke-width="2"/><path d="M98.0 76.0 L102.7 83.7" stroke-width="4.4"/><path d="M98.0 76.0 L102.7 83.7" stroke="#B9825A" stroke-width="2"/><path d="M98.0 76.0 L97.5 85.0" stroke-width="4.4"/><path d="M98.0 76.0 L97.5 85.0" stroke="#B9825A" stroke-width="2"/><path d="M98.0 76.0 L92.5 83.1" stroke-width="4.4"/><path d="M98.0 76.0 L92.5 83.1" stroke="#B9825A" stroke-width="2"/><circle cx="98.0" cy="76.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="356" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Open</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(428 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M43.0 84.0 L28.6 114.8 L42.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M43.0 84.0 L28.6 114.8 L42.0 145.0" stroke="#ECC6D9" stroke-width="9"/><path d="M46.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M57.0 84.0 L75.6 112.5 L70.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M57.0 84.0 L75.6 112.5 L70.0 145.0" stroke="#ECC6D9" stroke-width="9"/><path d="M66.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="65.3" cy="13.3" r="5.4" fill="#0067B8" stroke-width="1.7"/><path d="M48.1 39.8 L75.0 47.5 L57.0 84.0 L43.0 84.0 Z" stroke="#18222A" stroke-width="11.4" fill="#B0206A"/><path d="M48.1 39.8 L75.0 47.5 L57.0 84.0 L43.0 84.0 Z" fill="#B0206A" stroke="#B0206A" stroke-width="8"/><circle cx="66.3" cy="27.3" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M55.8 25.3 A10.5 10.5 0 0 1 76.8 25.3 L75.3 29.3 Q71.3 21.3 66.3 22.3 Q60.3 22.3 57.3 30.3 Z" fill="#0067B8" stroke-width="1.7"/><path d="M48.1 39.8 L49.5 18.8 L64.0 5.0" stroke="#18222A" stroke-width="10.4"/><path d="M48.1 39.8 L49.5 18.8 L64.0 5.0" stroke="#B0206A" stroke-width="7"/><circle cx="64.0" cy="5.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M75.0 47.5 L81.1 27.4 L96.0 14.0" stroke="#18222A" stroke-width="10.4"/><path d="M75.0 47.5 L81.1 27.4 L96.0 14.0" stroke="#B0206A" stroke-width="7"/><circle cx="96.0" cy="14.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="494" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Sway</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(566 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M43.0 96.0 L16.4 117.1 L34.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M43.0 96.0 L16.4 117.1 L34.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M38.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M57.0 96.0 L86.5 112.9 L94.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M57.0 96.0 L86.5 112.9 L94.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M90.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="40.8" cy="23.6" r="5.4" fill="#B0206A" stroke-width="1.7"/><path d="M30.3 56.4 L58.0 52.5 L57.0 96.0 L43.0 96.0 Z" stroke="#18222A" stroke-width="11.4" fill="#0067B8"/><path d="M30.3 56.4 L58.0 52.5 L57.0 96.0 L43.0 96.0 Z" fill="#0067B8" stroke="#0067B8" stroke-width="8"/><circle cx="41.8" cy="37.6" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M31.3 35.6 A10.5 10.5 0 0 1 52.3 35.6 L50.8 39.6 Q46.8 31.6 41.8 32.6 Q35.8 32.6 32.8 40.6 Z" fill="#B0206A" stroke-width="1.7"/><path d="M30.3 56.4 L17.4 72.9 L34.0 84.0" stroke="#18222A" stroke-width="10.4"/><path d="M30.3 56.4 L17.4 72.9 L34.0 84.0" stroke="#0067B8" stroke-width="7"/><circle cx="34.0" cy="84.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M58.0 52.5 L78.1 46.2 L98.0 48.0" stroke="#18222A" stroke-width="10.4"/><path d="M58.0 52.5 L78.1 46.2 L98.0 48.0" stroke="#0067B8" stroke-width="7"/><circle cx="98.0" cy="48.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="632" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Point</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(704 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M47.0 85.0 L32.6 115.8 L48.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M47.0 85.0 L32.6 115.8 L48.0 145.0" stroke="#ECC6D9" stroke-width="9"/><path d="M52.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M61.0 85.0 L94.4 91.2 L98.0 124.0" stroke="#18222A" stroke-width="12.4"/><path d="M61.0 85.0 L94.4 91.2 L98.0 124.0" stroke="#ECC6D9" stroke-width="9"/><path d="M94.0 121.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="44.8" cy="12.6" r="5.4" fill="#0067B8" stroke-width="1.7"/><path d="M34.3 45.4 L62.0 41.5 L61.0 85.0 L47.0 85.0 Z" stroke="#18222A" stroke-width="11.4" fill="#B0206A"/><path d="M34.3 45.4 L62.0 41.5 L61.0 85.0 L47.0 85.0 Z" fill="#B0206A" stroke="#B0206A" stroke-width="8"/><circle cx="45.8" cy="26.6" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M35.3 24.6 A10.5 10.5 0 0 1 56.3 24.6 L54.8 28.6 Q50.8 20.6 45.8 21.6 Q39.8 21.6 36.8 29.6 Z" fill="#0067B8" stroke-width="1.7"/><path d="M34.3 45.4 L13.5 42.4 L4.0 60.0" stroke="#18222A" stroke-width="10.4"/><path d="M34.3 45.4 L13.5 42.4 L4.0 60.0" stroke="#B0206A" stroke-width="7"/><circle cx="4.0" cy="60.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M62.0 41.5 L83.0 40.2 L86.0 60.0" stroke="#18222A" stroke-width="10.4"/><path d="M62.0 41.5 L83.0 40.2 L86.0 60.0" stroke="#B0206A" stroke-width="7"/><circle cx="86.0" cy="60.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="770" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Kick</text><g fill="none" stroke="#18222A" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(842 8) scale(1.1)"><path d="M8 153 H112" stroke="#D4E2ED" stroke-width="2"/><path d="M53.0 89.0 L28.0 112.1 L30.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M53.0 89.0 L28.0 112.1 L30.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M34.0 142.0 h-8 q-5 1 -6 7 h14 z" fill="#FFFFFF" stroke-width="1.6"/><path d="M67.0 89.0 L92.0 112.1 L90.0 145.0" stroke="#18222A" stroke-width="12.4"/><path d="M67.0 89.0 L92.0 112.1 L90.0 145.0" stroke="#BDD9EF" stroke-width="9"/><path d="M86.0 142.0 h8 q5 1 6 7 h-14 z" fill="#FFFFFF" stroke-width="1.6"/><circle cx="59.0" cy="16.0" r="5.4" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 47.0 L74.0 47.0 L67.0 89.0 L53.0 89.0 Z" stroke="#18222A" stroke-width="11.4" fill="#0067B8"/><path d="M46.0 47.0 L74.0 47.0 L67.0 89.0 L53.0 89.0 Z" fill="#0067B8" stroke="#0067B8" stroke-width="8"/><circle cx="60.0" cy="30.0" r="10.5" fill="#B9825A" stroke-width="1.7"/><path d="M49.5 28.0 A10.5 10.5 0 0 1 70.5 28.0 L69.0 32.0 Q65.0 24.0 60.0 25.0 Q54.0 25.0 51.0 33.0 Z" fill="#B0206A" stroke-width="1.7"/><path d="M46.0 47.0 L39.0 27.2 L24.0 14.0" stroke="#18222A" stroke-width="10.4"/><path d="M46.0 47.0 L39.0 27.2 L24.0 14.0" stroke="#0067B8" stroke-width="7"/><path d="M24.0 14.0 L15.1 15.6" stroke-width="4.4"/><path d="M24.0 14.0 L15.1 15.6" stroke="#B9825A" stroke-width="2"/><path d="M24.0 14.0 L15.8 10.3" stroke-width="4.4"/><path d="M24.0 14.0 L15.8 10.3" stroke="#B9825A" stroke-width="2"/><path d="M24.0 14.0 L19.3 6.3" stroke-width="4.4"/><path d="M24.0 14.0 L19.3 6.3" stroke="#B9825A" stroke-width="2"/><path d="M24.0 14.0 L24.4 5.0" stroke-width="4.4"/><path d="M24.0 14.0 L24.4 5.0" stroke="#B9825A" stroke-width="2"/><circle cx="24.0" cy="14.0" r="4" fill="#B9825A" stroke-width="1.5"/><path d="M74.0 47.0 L81.0 27.2 L96.0 14.0" stroke="#18222A" stroke-width="10.4"/><path d="M74.0 47.0 L81.0 27.2 L96.0 14.0" stroke="#0067B8" stroke-width="7"/><path d="M96.0 14.0 L95.6 5.0" stroke-width="4.4"/><path d="M96.0 14.0 L95.6 5.0" stroke="#B9825A" stroke-width="2"/><path d="M96.0 14.0 L100.7 6.3" stroke-width="4.4"/><path d="M96.0 14.0 L100.7 6.3" stroke="#B9825A" stroke-width="2"/><path d="M96.0 14.0 L104.2 10.3" stroke-width="4.4"/><path d="M96.0 14.0 L104.2 10.3" stroke="#B9825A" stroke-width="2"/><path d="M96.0 14.0 L104.9 15.6" stroke-width="4.4"/><path d="M96.0 14.0 L104.9 15.6" stroke="#B9825A" stroke-width="2"/><circle cx="96.0" cy="14.0" r="4" fill="#B9825A" stroke-width="1.5"/></g></g><text x="908" y="202" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#00477F">Star</text></svg></div>
+  </section>
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions ✍️ <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from an empty page to a named dance</span></h2>
+      <p class="plede">The running case is <strong>Bea, a constructed choir singer</strong> who has six weeks to make a 60-second group dance for six friends at a street party. Bea, the friends and everything Bea writes down are invented for teaching, and every page says so. The history, the people and the studies are real.</p>
+      <p class="plede"><strong>Level 2, but no dance experience needed.</strong> It helps to know what a count of eight is. If you do not, read <a style="color:var(--indigo-deep);font-weight:600" href="https://phoebefu6.github.io/learn-hiphop-dance-with-phoebe/courses/02-the-beat-and-the-groove.html">one session of Hip-hop Dance ↗</a> first. This is theory with things to try. A web page cannot see your group, so for technique ask a teacher.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-what-choreography-is.html" style="--diff:#34D399">
+        <span class="cicon">✍️</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>What choreography is</h3>
+        <p>A word that began as dance-writing in 1700, six people who changed the job, and three ways to find the next move.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-a-song-as-a-map.html" style="--diff:#34D399">
+        <span class="cicon">🗺️</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>A song as a map</h3>
+        <p>Count the eights in a minute, name the sections, draw the energy, choose a layer to follow and find the best silence.</p>
+        <span class="meta"><span class="pill">one line of paper</span></span>
+      </a>
+      <a class="course-card" href="courses/03-body-space-time-energy.html" style="--diff:#34D399">
+        <span class="cicon">🎚️</span>
+        <span class="cnum">Session 3 · foundations</span>
+        <h3>Body, space, time, energy</h3>
+        <p>Four dials, three levels, four floor paths and eight words for energy. One move becomes five.</p>
+        <span class="meta"><span class="pill">change one dial</span></span>
+      </a>
+      <a class="course-card" href="courses/04-phrases-and-devices.html" style="--diff:#FBBF24">
+        <span class="cicon">🔁</span>
+        <span class="cnum">Session 4 · core</span>
+        <h3>Phrases and devices</h3>
+        <p>Eight easy moves drawn as pairs, a motif of two, and eleven devices: repeat, reverse, mirror, canon, accumulation and more.</p>
+        <span class="meta"><span class="pill">drawn step by step</span></span>
+      </a>
+      <a class="course-card" href="courses/05-the-phrase-lab.html" style="--diff:#F87171">
+        <span class="cicon">🧪</span>
+        <span class="cnum">Session 5 · lab night</span>
+        <h3>The phrase lab</h3>
+        <p>Arrange eight cards for six dancers, press Play, and see what a canon costs, what comes back and when anybody rests.</p>
+        <span class="meta"><span class="pill amber">★ the lab</span></span>
+      </a>
+      <a class="course-card" href="courses/06-cleaning-showing-and-credit.html" style="--diff:#FB923C">
+        <span class="cicon">🎬</span>
+        <span class="cnum">Session 6 · deeper</span>
+        <h3>Cleaning, showing and credit</h3>
+        <p>The last week: details, marking, rest, feedback that helps, filming, copyright basics and everybody's name.</p>
+        <span class="meta"><span class="pill amber">📋 your show plan</span></span>
+      </a>
+    </div>
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>deeper</span>
+      <span><i style="background:#F87171"></i>lab night</span>
+    </div>
+  </section>
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can write a brief, map a song, change a move on purpose, build a motif, work out a canon and credit everyone who helped. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three ways in, depending on your deadline.</p>
+      <div class="path"><b>⏰ I have to make a dance soon</b>
+        <a class="pstep" href="courses/02-a-song-as-a-map.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-phrases-and-devices.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-the-phrase-lab.html">5</a>
+        <span style="font-size:.82rem;color:var(--muted)">map the song, grow a motif, fit it to the music</span>
+      </div>
+      <div class="path"><b>👀 I watch dance and want to see more</b>
+        <a class="pstep" href="courses/01-what-choreography-is.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-body-space-time-energy.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-phrases-and-devices.html">4</a>
+        <span style="font-size:.82rem;color:var(--muted)">who chose, what they changed, which device it was</span>
+      </div>
+      <div class="path"><b>✍️ From brief to bow</b>
+        <a class="pstep" href="courses/01-what-choreography-is.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-a-song-as-a-map.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-body-space-time-energy.html">3</a><span class="parr">→</span><a class="pstep" href="courses/04-phrases-and-devices.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-the-phrase-lab.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-cleaning-showing-and-credit.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">from an empty page to a show plan with names on it</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is certain and what is argued 🧾</h2>
+      <p class="plede">Advice about making dances is often repeated without its source. Here is how solid some of it is.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>"Choreography means making up steps"</td><td><strong>Only half.</strong> The word first meant writing dances down, in 1700. The choosing came later. Session 1</td></tr>
+      <tr><td>"Cunningham tossed coins to make his dances"</td><td><strong>Partly.</strong> Chance chose, from charts that took months to draw. The coins are reported by some sources and not by the trust. Session 1</td></tr>
+      <tr><td>"Audiences love it when everyone moves together"</td><td><strong>Not that simple.</strong> In a 2017 study it went with enjoyment in one performance and against it in another. Session 3</td></tr>
+      <tr><td>"Trained dancers see bigger chunks"</td><td><strong>Supported, small study.</strong> A 2025 paper compared 5 ballet experts with 40 beginners. Session 4</td></tr>
+      <tr><td>"A canon of 8 counts takes 8 counts"</td><td><strong>Wrong.</strong> With six dancers and a wait of 1 it takes 13, so two eights. Session 5</td></tr>
+      <tr><td>"Marking is lazy"</td><td><strong>Not what a study found.</strong> Short routines were judged better after marking. Trained students, simple steps. Session 6</td></tr>
+      <tr><td>"Single Ladies was the first dance with a registered copyright"</td><td><strong>No.</strong> A Broadway dance was registered in 1952. Narrower claims of a first are argued. Session 6</td></tr>
+    </table>
+  </section>
+  <section class="section">
+    <div class="not-this">
+      <h3>If you wanted something else 🧭</h3>
+      <table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>I want steps from a living street style</td><td><a href="https://phoebefu6.github.io/learn-hiphop-dance-with-phoebe/">Hip-hop Dance ↗</a></td></tr>
+        <tr><td>I want to move seven people without a crash</td><td><a href="https://phoebefu6.github.io/learn-kpop-dance-with-phoebe/">K-pop Dance ↗</a>, for the formation lab</td></tr>
+        <tr><td>I want to make something for a phone screen</td><td><a href="https://phoebefu6.github.io/learn-tiktok-dance-with-phoebe/">TikTok Dance ↗</a></td></tr>
+        <tr><td>I want someone to correct my technique</td><td>a local teacher or studio</td></tr>
+        <tr><td><strong>I have to make a dance and do not know where to start.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole path at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+  <footer class="pagefoot">
+    <span>learn-choreography-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-hiphop-dance-with-phoebe/">Hip-hop Dance ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-kpop-dance-with-phoebe/">K-pop Dance ↗</a></span>
+  </footer>
+</main>
+<script>
+window.MINDMAP_DATA = {
+ "title": "Choreography",
+ "centerColor": "#00477F",
+ "sessions": [
+  {
+   "label": "What it\nis",
+   "href": "courses/01-what-choreography-is.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Writing a dance",
+     "href": "courses/01-what-choreography-is.html"
+    },
+    {
+     "label": "Six people",
+     "href": "courses/01-what-choreography-is.html"
+    },
+    {
+     "label": "Decide, ask, chance",
+     "href": "courses/01-what-choreography-is.html"
+    }
+   ]
+  },
+  {
+   "label": "A song as\na map",
+   "href": "courses/02-a-song-as-a-map.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Eights in a minute",
+     "href": "courses/02-a-song-as-a-map.html"
+    },
+    {
+     "label": "Which layer?",
+     "href": "courses/02-a-song-as-a-map.html"
+    },
+    {
+     "label": "The stop",
+     "href": "courses/02-a-song-as-a-map.html"
+    }
+   ]
+  },
+  {
+   "label": "Body, space,\ntime, energy",
+   "href": "courses/03-body-space-time-energy.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Four dials",
+     "href": "courses/03-body-space-time-energy.html"
+    },
+    {
+     "label": "Levels and paths",
+     "href": "courses/03-body-space-time-energy.html"
+    },
+    {
+     "label": "Eight efforts",
+     "href": "courses/03-body-space-time-energy.html"
+    }
+   ]
+  },
+  {
+   "label": "Phrases and\ndevices",
+   "href": "courses/04-phrases-and-devices.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "Eight moves",
+     "href": "courses/04-phrases-and-devices.html"
+    },
+    {
+     "label": "Mirror and canon",
+     "href": "courses/04-phrases-and-devices.html"
+    },
+    {
+     "label": "Growing a motif",
+     "href": "courses/04-phrases-and-devices.html"
+    }
+   ]
+  },
+  {
+   "label": "The phrase\nlab",
+   "href": "courses/05-the-phrase-lab.html",
+   "color": "#F87171",
+   "concepts": [
+    {
+     "label": "Reading a score",
+     "href": "courses/05-the-phrase-lab.html"
+    },
+    {
+     "label": "The canon sum",
+     "href": "courses/05-the-phrase-lab.html"
+    },
+    {
+     "label": "Stillness",
+     "href": "courses/05-the-phrase-lab.html"
+    }
+   ]
+  },
+  {
+   "label": "Cleaning\nand credit",
+   "href": "courses/06-cleaning-showing-and-credit.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Cleaning and rest",
+     "href": "courses/06-cleaning-showing-and-credit.html"
+    },
+    {
+     "label": "Useful feedback",
+     "href": "courses/06-cleaning-showing-and-credit.html"
+    },
+    {
+     "label": "Names and law",
+     "href": "courses/06-cleaning-showing-and-credit.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
